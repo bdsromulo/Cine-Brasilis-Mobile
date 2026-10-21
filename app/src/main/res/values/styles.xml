@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/verde_primario</item>
+        <item name="android:colorPrimaryDark">@color/fundo_cabecalho</item>
+        <item name="android:colorAccent">@color/dourado_cinema</item>
+        <item name="android:windowBackground">@color/fundo_tela</item>
+    </style>
+</resources>

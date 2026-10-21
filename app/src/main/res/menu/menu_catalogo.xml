@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_indicacao"
+        android:title="Indicação por Chacoalho"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_estante"
+        android:title="Minha Estante"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_perfil"
+        android:title="Meu Perfil e Preferências"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_solicitar_curador"
+        android:title="Quero ser Curador"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_minhas_listas"
+        android:title="Minhas Listas (Curador)"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_admin_usuarios"
+        android:title="Administrar Usuários e Curadores"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_moderacao_reviews"
+        android:title="Moderar Reviews Denunciadas"
+        android:showAsAction="never" />
+    <item
+        android:id="@+id/menu_sair"
+        android:title="Sair"
+        android:showAsAction="never" />
+</menu>

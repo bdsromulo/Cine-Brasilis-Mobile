@@ -1,0 +1,22 @@
+# Gradle & Android Studio build outputs
+.gradle/
+build/
+app/build/
+local.properties
+
+# IntelliJ / Android Studio project metadata
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.apk
+*.aab
+*.ap_
+*.dex

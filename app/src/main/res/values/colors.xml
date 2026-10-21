@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="verde_primario">#0D3B2E</color>
+    <color name="verde_secundario">#165B45</color>
+    <color name="verde_claro">#E8F3EE</color>
+    <color name="dourado_cinema">#D4AF37</color>
+    <color name="amarelo_destaque">#F4C430</color>
+    <color name="fundo_tela">#F5F6F4</color>
+    <color name="fundo_cartao">#FFFFFF</color>
+    <color name="fundo_cabecalho">#0B2E23</color>
+    <color name="texto_principal">#1A2421</color>
+    <color name="texto_secundario">#54655E</color>
+    <color name="texto_claro">#FFFFFF</color>
+    <color name="vermelho_alerta">#C0392B</color>
+    <color name="azul_info">#2471A3</color>
+    <color name="cinza_borda">#D5DDD8</color>
+</resources>

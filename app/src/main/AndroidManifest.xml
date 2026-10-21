@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="br.com.cinebrasilis">
+
+    <!-- Permissoes para acesso a internet (posters, trailers e sincronizacao) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Recursos fisicos: Camera (UC2), Vibracao (UC6) e Acelerometro (UC6) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/AppTheme">
+
+        <!-- UC1: Login e Cadastro -->
+        <activity
+            android:name=".activity.LoginActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".activity.CadastroActivity"
+            android:exported="false"
+            android:label="Criar Conta - CineBrasilis" />
+
+        <!-- UC2: Perfil e Preferencias -->
+        <activity
+            android:name=".activity.PerfilActivity"
+            android:exported="false"
+            android:label="Meu Perfil e Preferências" />
+
+        <!-- UC3: Catalogo de Filmes e Listas de Curadoria -->
+        <activity
+            android:name=".activity.CatalogoActivity"
+            android:exported="false"
+            android:label="CineBrasilis - Catálogo" />
+
+        <activity
+            android:name=".activity.ListaActivity"
+            android:exported="false"
+            android:label="Lista de Curadoria" />
+
+        <!-- UC4: Detalhes do Filme -->
+        <activity
+            android:name=".activity.FilmeActivity"
+            android:exported="false"
+            android:label="Detalhes do Filme" />
+
+        <!-- UC5: Estante Pessoal -->
+        <activity
+            android:name=".activity.EstanteActivity"
+            android:exported="false"
+            android:label="Minha Estante Pessoal" />
+
+        <!-- UC6: Indicacao por Chacoalho (Acelerometro + Vibracao) -->
+        <activity
+            android:name=".activity.IndicacaoActivity"
+            android:exported="false"
+            android:label="Indicação por Chacoalho"
+            android:screenOrientation="portrait" />
+
+        <!-- UC7: Solicitar Perfil de Curador -->
+        <activity
+            android:name=".activity.SolicitacaoCuradorActivity"
+            android:exported="false"
+            android:label="Solicitar Perfil de Curador" />
+
+        <!-- UC8: Manter Listas de Curadoria -->
+        <activity
+            android:name=".activity.MinhasListasActivity"
+            android:exported="false"
+            android:label="Minhas Listas de Curadoria" />
+
+        <activity
+            android:name=".activity.ListaFormActivity"
+            android:exported="false"
+            android:label="Editor de Lista Temática" />
+
+        <!-- UC9: Manter Reviews de Filmes -->
+        <activity
+            android:name=".activity.ReviewFormActivity"
+            android:exported="false"
+            android:label="Escrever Review" />
+
+        <!-- UC10: Denunciar e Moderar Reviews -->
+        <activity
+            android:name=".activity.ModeracaoActivity"
+            android:exported="false"
+            android:label="Moderação de Reviews" />
+
+        <!-- UC11: Administrar Usuarios e Curadores -->
+        <activity
+            android:name=".activity.AdminActivity"
+            android:exported="false"
+            android:label="Administração de Usuários e Curadores" />
+
+    </application>
+
+</manifest>
