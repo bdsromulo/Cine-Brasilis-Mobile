@@ -17,7 +17,7 @@ import br.com.cinebrasilis.seguranca.HashUtil;
 public class BancoHelper extends SQLiteOpenHelper {
 
     public static final String DATABASE_NAME = "CineBrasilisDB";
-    public static final int DATABASE_VERSION = 1;
+    public static final int DATABASE_VERSION = 2;
 
     private static BancoHelper instance;
     private final Context appContext;

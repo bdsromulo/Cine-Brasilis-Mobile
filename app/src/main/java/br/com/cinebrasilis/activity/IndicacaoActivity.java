@@ -195,7 +195,7 @@ public class IndicacaoActivity extends Activity {
         listasIdsFontes.clear();
 
         // Opcao 1: Catalogo Completo
-        nomesFontes.add("Catálogo Completo (+17 mil filmes)");
+        nomesFontes.add("Catálogo Completo (+26 mil filmes)");
         generosFontes.add(null);
         listasIdsFontes.add(null);
 
