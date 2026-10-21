@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Fundo Verde Cinema Brasileiro -->
+    <path
+        android:fillColor="#0D3B2E"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Losango Dourado -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M54,18 L90,54 L54,90 L18,54 Z" />
+    <!-- Circulo Central Azul Escuro -->
+    <path
+        android:fillColor="#1B2A4A"
+        android:pathData="M54,34 A20,20 0 1,1 53.9,34 Z" />
+    <!-- Triangulo Play Branco -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,44 L48,64 L64,54 Z" />
+</vector>
