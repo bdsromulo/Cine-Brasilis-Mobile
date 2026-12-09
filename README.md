@@ -37,3 +37,29 @@ Na tela de login (`LoginActivity`), você pode criar uma nova conta ou utilizar 
 3. Aguarde a sincronização automática do Gradle (*Gradle Sync*).
 4. Conecte seu celular Android via USB (com *Depuração USB* ativada) **ou** inicie um emulador pelo *Device Manager* e clique em **Run (▶)**.
    - **Dica no Emulador**: Para simular o chacoalho do acelerômetro no UC6 sem celular físico, clique nos três pontinhos (`...`) da barra lateral do emulador $\rightarrow$ **Virtual Sensors** $\rightarrow$ **Move** e movimente o controle *X/Y/Z* rapidamente (ou utilize o botão alternativo **Sortear** na tela).
+
+---
+
+## 4. Servidor MySQL Local (armazenamento externo)
+
+O aplicativo funciona sem servidor, usando só o SQLite. Para ativar o armazenamento externo e a sincronização, suba um MySQL no computador em que o aplicativo for executado.
+
+1. Instale o **Docker Desktop** e deixe-o aberto.
+2. Na pasta do projeto, suba o servidor com o comando abaixo.
+
+   ```powershell
+   docker compose up -d
+   ```
+
+3. Copie as três linhas `mysql.*` de `local.properties.example` para o `local.properties`. O Android Studio cria esse arquivo com o `sdk.dir` ao abrir o projeto.
+4. Execute o aplicativo e faça login. Na primeira sincronização ele cria as tabelas e publica as contas de demonstração no servidor.
+
+O endereço `10.0.2.2` serve para o emulador, que enxerga o computador por ele. Em um celular físico na mesma rede Wi-Fi, troque `10.0.2.2` pelo IP do computador (comando `ipconfig`) e libere a porta 3306 no Firewall do Windows.
+
+Para conferir os dados gravados no servidor, use o comando abaixo.
+
+```powershell
+docker exec -it cinebrasilis-mysql mysql -ucinebrasilis -pcinebrasilis cinebrasilis -e "SELECT email, perfil, situacao FROM usuarios;"
+```
+
+Para desligar o servidor, use `docker compose down`. Os dados ficam guardados no volume `cinebrasilis-dados`, e `docker compose down -v` apaga tudo.

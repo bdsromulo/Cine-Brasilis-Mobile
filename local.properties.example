@@ -1,0 +1,8 @@
+# Copie as linhas abaixo para o local.properties (que nao vai para o Git) e ajuste o endereco.
+# O Android Studio cria o local.properties com o sdk.dir automaticamente.
+
+# Emulador Android no mesmo computador do servidor MySQL (10.0.2.2 e o "localhost" do computador)
+mysql.url=jdbc:mysql://10.0.2.2:3306/cinebrasilis?useSSL=false&characterEncoding=UTF-8&serverTimezone=UTC
+# Celular fisico na mesma rede Wi-Fi: troque 10.0.2.2 pelo IP do computador (ipconfig)
+mysql.user=cinebrasilis
+mysql.password=cinebrasilis
