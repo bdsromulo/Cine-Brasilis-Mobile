@@ -199,6 +199,8 @@ public class ServidorMySQL {
             for (ContentValues filme : filmes) {
                 local.insertWithOnConflict("filmes", null, filme, SQLiteDatabase.CONFLICT_REPLACE);
             }
+            // O estado do servidor nao pode remover as contas padrao de demonstracao
+            BancoHelper.garantirContasPadrao(local);
             local.setTransactionSuccessful();
         } finally {
             local.endTransaction();

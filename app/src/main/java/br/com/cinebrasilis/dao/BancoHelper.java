@@ -158,25 +158,48 @@ public class BancoHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+        if (!db.isReadOnly()) {
+            garantirContasPadrao(db);
+        }
+    }
+
+    /**
+     * Garante as tres contas padrao (Administrador, Curador e Usuario, senha 123456).
+     * Se a conta nao existe, ela e criada. Se existe, perfil, senha e situacao voltam ao padrao,
+     * e nome, biografia, foto e generos preferidos sao mantidos.
+     */
+    public static void garantirContasPadrao(SQLiteDatabase db) {
+        String senha = HashUtil.gerarHash("123456");
+        String[][] contas = {
+                {"admin@cinebrasilis.com.br", "Administrador CineBrasilis", Usuario.PERFIL_ADMINISTRADOR,
+                        "Gestor da plataforma CineBrasilis Mobile.", "Drama, Documentário"},
+                {"curador@cinebrasilis.com.br", "Helena Solberg (Curadora)", Usuario.PERFIL_CURADOR,
+                        "Pesquisadora e crítica de cinema brasileiro contemporâneo e clássico.", "Drama, Documentário, História"},
+                {"usuario@cinebrasilis.com.br", "Rômulo Barbosa", Usuario.PERFIL_USUARIO,
+                        "", "Drama, Comédia, Crime, Documentário"}
+        };
+        for (String[] conta : contas) {
+            db.execSQL("INSERT OR IGNORE INTO usuarios (email, senha, nome, perfil, biografia, foto, generos_preferidos, situacao) "
+                    + "VALUES (?, ?, ?, ?, ?, null, ?, 'ativo')",
+                    new Object[]{conta[0], senha, conta[1], conta[2], conta[3], conta[4]});
+            db.execSQL("UPDATE usuarios SET senha = ?, perfil = ?, situacao = 'ativo' WHERE email = ?",
+                    new Object[]{senha, conta[2], conta[0]});
+        }
+    }
+
     private void popularDadosIniciais(SQLiteDatabase db) {
         String senhaPadrao = HashUtil.gerarHash("123456");
 
         // Perfis dos 3 Atores: Administrador (A1), Curador (A2), Usuario (A3)
-        db.execSQL("INSERT INTO usuarios (email, senha, nome, perfil, biografia, foto, generos_preferidos, situacao) VALUES "
-                + "('admin@cinebrasilis.com.br', '" + senhaPadrao + "', 'Administrador CineBrasilis', '"
-                + Usuario.PERFIL_ADMINISTRADOR + "', 'Gestor da plataforma CineBrasilis Mobile.', null, 'Drama, Documentário', 'ativo');");
-
-        db.execSQL("INSERT INTO usuarios (email, senha, nome, perfil, biografia, foto, generos_preferidos, situacao) VALUES "
-                + "('curador@cinebrasilis.com.br', '" + senhaPadrao + "', 'Helena Solberg (Curadora)', '"
-                + Usuario.PERFIL_CURADOR + "', 'Pesquisadora e crítica de cinema brasileiro contemporâneo e clássico.', null, 'Drama, Documentário, História', 'ativo');");
+        // Administrador, Curador e Usuario padrao (tambem garantidos a cada abertura do banco)
+        garantirContasPadrao(db);
 
         db.execSQL("INSERT INTO usuarios (email, senha, nome, perfil, biografia, foto, generos_preferidos, situacao) VALUES "
                 + "('outro.curador@cinebrasilis.com.br', '" + senhaPadrao + "', 'Ismail Xavier (Curador)', '"
                 + Usuario.PERFIL_CURADOR + "', 'Crítico e historiador dedicado ao Cinema Novo e às narrativas brasileiras.', null, 'Drama, Crime, História', 'ativo');");
-
-        db.execSQL("INSERT INTO usuarios (email, senha, nome, perfil, biografia, foto, generos_preferidos, situacao) VALUES "
-                + "('usuario@cinebrasilis.com.br', '" + senhaPadrao + "', 'Rômulo Barbosa', '"
-                + Usuario.PERFIL_USUARIO + "', '', null, 'Drama, Comédia, Crime, Documentário', 'ativo');");
 
         db.execSQL("INSERT INTO usuarios (email, senha, nome, perfil, biografia, foto, generos_preferidos, situacao) VALUES "
                 + "('carlos@cinebrasilis.com.br', '" + senhaPadrao + "', 'Carlos Reichenbach Jr.', '"
