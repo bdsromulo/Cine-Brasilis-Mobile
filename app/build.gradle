@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+// Dados do MySQL ficam em local.properties, que nao vai para o Git
+def local = new Properties()
+def arquivoLocal = rootProject.file('local.properties')
+if (arquivoLocal.exists()) {
+    arquivoLocal.withInputStream { local.load(it) }
+}
+def texto = { chave -> '"' + local.getProperty(chave, '').replace('\\', '\\\\').replace('"', '\\"') + '"' }
+
 android {
     namespace 'br.com.cinebrasilis'
     compileSdk 37
@@ -12,6 +20,14 @@ android {
         targetSdk 34
         versionCode 1
         versionName "1.0"
+
+        buildConfigField 'String', 'MYSQL_URL', texto('mysql.url')
+        buildConfigField 'String', 'MYSQL_USER', texto('mysql.user')
+        buildConfigField 'String', 'MYSQL_PASSWORD', texto('mysql.password')
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
@@ -27,6 +43,8 @@ android {
 }
 
 dependencies {
+    // Unica biblioteca externa: driver JDBC do MySQL (Connector/J 5.1)
+    implementation fileTree(dir: 'libs', include: '*.jar')
     // Projeto desenvolvido em Java nativo Android (SDK puro)
     // aderindo aos padroes MVC (modelo, dao, activity, adapter, helper) da disciplina
 }

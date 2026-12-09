@@ -12,6 +12,7 @@ import br.com.cinebrasilis.R;
 import br.com.cinebrasilis.dao.UsuarioDAO;
 import br.com.cinebrasilis.modelo.Usuario;
 import br.com.cinebrasilis.seguranca.SessaoManager;
+import br.com.cinebrasilis.sync.SincronizadorManager;
 
 public class LoginActivity extends Activity {
 
@@ -93,8 +94,8 @@ public class LoginActivity extends Activity {
     }
 
     private void realizarLogin() {
-        String email = campoEmail.getText().toString().trim();
-        String senha = campoSenha.getText().toString();
+        final String email = campoEmail.getText().toString().trim();
+        final String senha = campoSenha.getText().toString();
 
         if (email.isEmpty()) {
             campoEmail.setError("Informe o e-mail");
@@ -105,6 +106,27 @@ public class LoginActivity extends Activity {
             return;
         }
 
+        // UC1 - Fluxo 2: atualiza as contas a partir do banco externo antes de validar (sem rede, usa o SQLite)
+        final Button btnEntrar = (Button) findViewById(R.id.btn_entrar);
+        if (!btnEntrar.isEnabled()) {
+            return;
+        }
+        btnEntrar.setEnabled(false);
+        btnEntrar.setText("Aguarde...");
+        SincronizadorManager.sincronizar(this, new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing()) {
+                    return;
+                }
+                btnEntrar.setEnabled(true);
+                btnEntrar.setText("Entrar");
+                validarCredenciais(email, senha);
+            }
+        });
+    }
+
+    private void validarCredenciais(String email, String senha) {
         Usuario usuario = usuarioDAO.autenticar(email, senha);
         if (usuario == null) {
             Toast.makeText(this, "E-mail ou senha inválidos.", Toast.LENGTH_LONG).show();
